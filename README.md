@@ -5,6 +5,8 @@
 Press the play key on your Mac with nothing playing, and macOS opens Apple Music.
 PlayIsPlay is a small, free menu-bar app that stops that and opens **your** player instead.
 
+**Website:** <https://gui-uxdoccom.github.io/PlayIsPlay/>
+
 - **Spotify** opens in the background and starts playing.
 - **Other apps** (Amazon Music, Deezer, TIDAL, Plexamp, Qobuz, YouTube Music desktop) open, but you press play yourself. They are labelled "opens only" in the menu.
 - **Websites** (YouTube Music, Amazon Music, or any address you enter) open in your default browser.
