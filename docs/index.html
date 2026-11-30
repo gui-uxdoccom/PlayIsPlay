@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlayIsPlay: take your Mac's play key back</title>
+<meta name="description" content="A tiny free menu-bar app for macOS. Press play and your own music player answers, not Apple Music.">
+<meta property="og:title" content="PlayIsPlay: take your Mac's play key back">
+<meta property="og:description" content="Press play and your own music player answers, not Apple Music. Free and open source.">
+<meta property="og:image" content="https://gui-uxdoccom.github.io/PlayIsPlay/images/icon.png">
+<link rel="icon" href="images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #140b2e;
+    --nebula: #24135a;
+    --hull: #2f1c73;
+    --ion: #8b5cf6;
+    --amber: #ffb23e;
+    --coral: #ff6b81;
+    --star: #ede7ff;
+    --dust: #b9aedd;
+    --line: rgba(237, 231, 255, 0.18);
+    --display: "Unbounded", "Arial Black", sans-serif;
+    --body: "Chakra Petch", "Trebuchet MS", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background-color: var(--void);
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 78% 9%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 34% 62%, #d9ccff 50%, transparent 51%),
+      radial-gradient(1px 1px at 91% 44%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 58% 83%, #ffdca3 50%, transparent 51%),
+      radial-gradient(1px 1px at 6% 91%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 47% 31%, #d9ccff 50%, transparent 51%);
+    background-size: 640px 520px, 720px 610px, 560px 700px, 830px 470px, 690px 760px, 510px 590px, 900px 640px;
+    color: var(--star);
+    font-family: var(--body);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  a { color: var(--amber); text-underline-offset: 0.2em; }
+  a:hover { color: #ffd08a; }
+
+  :focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+
+  .skip {
+    position: absolute;
+    left: -999px;
+    top: 0.5rem;
+    background: var(--amber);
+    color: var(--void);
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+  }
+  .skip:focus { left: 0.5rem; z-index: 10; }
+
+  .wrap {
+    width: min(100% - 2.5rem, 68rem);
+    margin-inline: auto;
+  }
+
+  h1, h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  h1 { font-size: clamp(2.1rem, 6.2vw, 4.4rem); }
+  h2 { font-size: clamp(1.5rem, 3.6vw, 2.4rem); }
+
+  p { margin: 0; max-width: 34em; }
+
+  /* Top bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.25rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--star);
+    text-decoration: none;
+  }
+  .brand img { width: 2rem; height: 2rem; border-radius: 0.5rem; }
+  .topbar .source { font-weight: 500; }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    gap: 3rem;
+    padding-block: 2.5rem 4.5rem;
+  }
+  .hero p.lede {
+    margin-top: 1.5rem;
+    font-size: 1.25rem;
+    color: var(--dust);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.5rem;
+    align-items: center;
+    margin-top: 2rem;
+  }
+  .button {
+    display: inline-block;
+    background: var(--amber);
+    color: var(--void);
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.95rem 1.4rem;
+    border-radius: 0.75rem;
+    text-decoration: none;
+  }
+  .button:hover { background: #ffc871; color: var(--void); }
+
+  /* Console: the one loud thing on the page */
+  .console {
+    background: linear-gradient(170deg, var(--hull), var(--nebula));
+    border: 1px solid var(--line);
+    border-radius: 1.75rem;
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+  }
+  .console-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .console-top p { font-weight: 600; }
+
+  .switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    cursor: pointer;
+    font-weight: 500;
+    min-height: 2.75rem;
+  }
+  .switch input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 3.4rem;
+    height: 1.9rem;
+    margin: 0;
+    border-radius: 1rem;
+    background: var(--void);
+    border: 2px solid var(--dust);
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .switch input::after {
+    content: "";
+    position: absolute;
+    top: 0.2rem;
+    left: 0.2rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: var(--dust);
+    transition: transform 0.2s, background-color 0.2s;
+  }
+  .switch input:checked { background: var(--ion); border-color: var(--star); }
+  .switch input:checked::after { transform: translateX(1.5rem); background: #fff; }
+
+  .keywell {
+    display: grid;
+    place-items: center;
+    padding-block: 2.25rem 2rem;
+  }
+  .key {
+    --drop: 14px;
+    width: clamp(9rem, 38vw, 12.5rem);
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 1.6rem;
+    background: linear-gradient(160deg, #a78bfa, #6d3df0);
+    color: #fff;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    position: relative;
+    box-shadow:
+      0 var(--drop) 0 #3b1c9c,
+      0 calc(var(--drop) + 14px) 34px rgba(8, 3, 24, 0.7),
+      inset 0 2px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.08s, box-shadow 0.08s;
+  }
+  .key svg { width: 46%; height: auto; }
+  .key .fn {
+    position: absolute;
+    right: 0.9rem;
+    bottom: 0.6rem;
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .key:active, .key.down {
+    --drop: 4px;
+    transform: translateY(10px);
+  }
+  .keyhint {
+    margin-top: 2rem;
+    color: var(--dust);
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .log {
+    background: var(--void);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: 1rem 1.2rem;
+    min-height: 8.6rem;
+    margin: 0;
+    list-style: none;
+    font-weight: 500;
+  }
+  .log li { padding-block: 0.15rem; }
+  .log .bad { color: var(--coral); }
+  .log .good { color: var(--amber); }
+  .log .quiet { color: var(--dust); }
+
+  /* Sections */
+  section { padding-block: 4rem; border-top: 1px solid var(--line); }
+  section > .wrap > p { margin-top: 1.25rem; color: var(--dust); }
+
+  .facts {
+    display: grid;
+    gap: 2rem 3rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+  }
+  .facts dt {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--star);
+  }
+  .facts dd { margin: 0.5rem 0 0; color: var(--dust); max-width: 30em; }
+
+  .shot {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .shot img {
+    width: min(100%, 17rem);
+    height: auto;
+    border-radius: 1rem;
+    border: 1px solid var(--line);
+    justify-self: center;
+  }
+  .players {
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .players li {
+    border: 1px solid var(--line);
+    border-radius: 2rem;
+    padding: 0.3rem 0.95rem;
+    font-weight: 500;
+    font-size: 1rem;
+  }
+  .players li.auto { border-color: var(--amber); color: var(--amber); }
+
+  .steps {
+    margin: 2.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .steps li { counter-increment: step; min-width: 0; }
+  .cmd code { min-width: 0; }
+  .steps .what {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .steps .what::before {
+    content: counter(step) ". ";
+    color: var(--amber);
+  }
+  .cmd {
+    display: flex;
+    align-items: stretch;
+    background: #0d0720;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+  .cmd code {
+    flex: 1;
+    padding: 0.85rem 1rem;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.95rem;
+    color: var(--star);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .cmd button {
+    border: 0;
+    border-left: 1px solid var(--line);
+    background: var(--hull);
+    color: var(--star);
+    font: 600 1rem var(--body);
+    padding: 0 1.1rem;
+    min-width: 5.5rem;
+    cursor: pointer;
+  }
+  .cmd button:hover { background: var(--ion); }
+  .alt { margin-top: 2rem; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-block: 2.5rem 3.5rem;
+    color: var(--dust);
+  }
+  footer p + p { margin-top: 0.5rem; font-size: 1rem; }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 56rem) {
+    .hero { grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 4rem; padding-block: 4rem 6rem; }
+    .facts { grid-template-columns: repeat(3, 1fr); }
+    .shot { grid-template-columns: 1.2fr 0.8fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .key, .switch input, .switch input::after { transition: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap topbar">
+  <a class="brand" href="#main"><img src="images/icon.png" alt="" width="32" height="32">PlayIsPlay</a>
+  <a class="source" href="https://github.com/gui-uxdoccom/PlayIsPlay">Source on GitHub</a>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <div>
+      <h1>Your play key has been under alien control since 2001.</h1>
+      <p class="lede">Press play on a Mac and Apple Music beams itself aboard, whether you invited it or not. PlayIsPlay is a tiny menu-bar app that hands the key to the player you actually use.</p>
+      <div class="actions">
+        <a class="button" href="#install">Install with Homebrew</a>
+        <a href="https://github.com/gui-uxdoccom/PlayIsPlay/releases/latest">Download the app</a>
+      </div>
+    </div>
+
+    <div class="console" aria-labelledby="sim-title">
+      <div class="console-top">
+        <p id="sim-title">Flight simulator</p>
+        <label class="switch">
+          <input type="checkbox" id="engage" role="switch">
+          <span>PlayIsPlay engaged</span>
+        </label>
+      </div>
+      <div class="keywell">
+        <button class="key" id="key" type="button" aria-describedby="keyhint">
+          <svg viewBox="0 0 64 40" aria-hidden="true" fill="currentColor">
+            <path d="M4 3.5v33a2 2 0 0 0 3.1 1.7l25-16.5a2 2 0 0 0 0-3.4L7.100 1.800A2 2 0 0 0 4 3.500z"/>
+            <rect x="40" y="2" width="8" height="36" rx="2"/>
+            <rect x="54" y="2" width="8" height="36" rx="2"/>
+          </svg>
+          <span class="fn" aria-hidden="true">F8</span>
+          <span class="sr-only">Press the play key</span>
+        </button>
+        <p class="keyhint" id="keyhint">Press the key. Then flip the switch and press it again.</p>
+      </div>
+      <ul class="log" id="log" aria-live="polite" aria-label="Mission log">
+        <li class="quiet">Mission log is empty. Awaiting key press.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section aria-labelledby="how">
+    <div class="wrap">
+      <h2 id="how">No tractor beams. No mind reading.</h2>
+      <p>PlayIsPlay watches for one thing: Apple Music trying to launch by itself. When that happens it closes the airlock and opens your player instead.</p>
+      <dl class="facts">
+        <div>
+          <dt>It never reads your keyboard</dt>
+          <dd>No Accessibility permission, no key logging. It only notices Apple Music starting up.</dd>
+        </div>
+        <div>
+          <dt>You pick the destination</dt>
+          <dd>Choose a player from the menu bar, or leave it on Automatic and it goes to the one you used last.</dd>
+        </div>
+        <div>
+          <dt>Diplomatic relations remain open</dt>
+          <dd>Want Apple Music after all? Open it from the PlayIsPlay menu, or pause routing with one click.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="where">
+    <div class="wrap shot">
+      <div>
+        <h2 id="where">Known friendly worlds</h2>
+        <p>Spotify starts playing straight away. Every other app or website opens, ready for you to press play there. That limit is honest physics: those players offer no safe way to start music from outside.</p>
+        <ul class="players">
+          <li class="auto">Spotify, plays automatically</li>
+          <li>Amazon Music</li>
+          <li>Deezer</li>
+          <li>TIDAL</li>
+          <li>Plexamp</li>
+          <li>Qobuz</li>
+          <li>YouTube Music</li>
+          <li>Any website you type in</li>
+        </ul>
+      </div>
+      <img src="images/menu.png" width="500" height="770" loading="lazy" alt="The PlayIsPlay menu in the macOS menu bar, with Automatic selected and a list of installed players and websites.">
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Launch sequence</h2>
+      <p>Four lines in Terminal, using <a href="https://brew.sh">Homebrew</a>. It builds the app on your Mac, so macOS raises no "unidentified developer" alarm.</p>
+      <ol class="steps">
+        <li>
+          <span class="what">Point Homebrew at this project</span>
+          <div class="cmd"><code>brew tap gui-uxdoccom/playisplay https://github.com/gui-uxdoccom/PlayIsPlay</code><button type="button">Copy</button></div>
+        </li>
+        <li>
+          <span class="what">Tell Homebrew you trust it</span>
+          <div class="cmd"><code>brew trust gui-uxdoccom/playisplay</code><button type="button">Copy</button></div>
+        </li>
+        <li>
+          <span class="what">Install</span>
+          <div class="cmd"><code>brew install playisplay</code><button type="button">Copy</button></div>
+        </li>
+        <li>
+          <span class="what">Start it now and at every login</span>
+          <div class="cmd"><code>brew services start playisplay</code><button type="button">Copy</button></div>
+        </li>
+      </ol>
+      <p class="alt">No Homebrew? <a href="https://github.com/gui-uxdoccom/PlayIsPlay/releases/latest">Download the app</a> and follow the <a href="https://github.com/gui-uxdoccom/PlayIsPlay#install">first-launch steps in the README</a>. Needs macOS 13 or later. Free and open source.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>A vibe-coded project by <a href="https://blog.gui-ux.com/">Guil</a></p>
+    <p>PlayIsPlay is not affiliated with Apple, Spotify or any other player named here. No aliens were harmed.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var key = document.getElementById("key");
+    var engage = document.getElementById("engage");
+    var log = document.getElementById("log");
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var presses = { off: 0, on: 0 };
+    var timers = [];
+
+    var off = [
+      [["quiet", "Play key pressed."], ["bad", "Apple Music launches. Nobody asked."], ["quiet", "Your own player sits in silence."]],
+      [["quiet", "Play key pressed."], ["bad", "Apple Music launches. Again."], ["quiet", "It has learned nothing."]],
+      [["quiet", "Play key pressed."], ["bad", "Apple Music offers you a free trial."], ["quiet", "Try the switch above."]]
+    ];
+    var on = [
+      [["quiet", "Play key pressed."], ["good", "Apple Music stopped at the airlock."], ["good", "Spotify is playing."]],
+      [["quiet", "Play key pressed."], ["good", "Apple Music turned away, politely."], ["good", "Spotify is playing. Order is restored."]],
+      [["quiet", "Play key pressed."], ["good", "Intruder not even surprised any more."], ["good", "Spotify is playing."]]
+    ];
+
+    function add(line) {
+      var li = document.createElement("li");
+      li.className = line[0];
+      li.textContent = line[1];
+      log.appendChild(li);
+    }
+
+    function run() {
+      var mode = engage.checked ? "on" : "off";
+      var set = engage.checked ? on : off;
+      var lines = set[presses[mode] % set.length];
+      presses[mode] += 1;
+      timers.forEach(clearTimeout);
+      timers = [];
+      log.textContent = "";
+      lines.forEach(function (line, i) {
+        if (still || i === 0) { add(line); return; }
+        timers.push(setTimeout(function () { add(line); }, i * 550));
+      });
+    }
+
+    key.addEventListener("click", run);
+
+    engage.addEventListener("change", function () {
+      timers.forEach(clearTimeout);
+      log.textContent = "";
+      add(["quiet", engage.checked
+        ? "PlayIsPlay engaged. Press the key."
+        : "PlayIsPlay disengaged. Press the key, if you dare."]);
+    });
+
+    document.querySelectorAll(".cmd button").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var text = button.previousElementSibling.textContent;
+        navigator.clipboard.writeText(text).then(function () {
+          button.textContent = "Copied";
+          setTimeout(function () { button.textContent = "Copy"; }, 1800);
+        }, function () {
+          button.textContent = "Select it";
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
