@@ -17,7 +17,7 @@ Requires macOS 13 (Ventura) or later.
 
 <p align="center">
   <img src="docs/images/menu.png" width="300" alt="PlayIsPlay menu with Automatic selected, listing Spotify, the YouTube Music and Amazon Music websites, and a custom website option">
-  <img src="docs/images/menu-website.png" width="300" alt="PlayIsPlay menu with the YouTube Music website selected">
+  
 </p>
 
 ## Install
