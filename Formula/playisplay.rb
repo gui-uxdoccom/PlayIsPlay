@@ -2,7 +2,7 @@ class Playisplay < Formula
   desc "Send the Mac play key to Spotify or your own player instead of Apple Music"
   homepage "https://github.com/gui-uxdoccom/PlayIsPlay"
   url "https://github.com/gui-uxdoccom/PlayIsPlay/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "6289b8b026e8646fe0485cb7deffb6448b4beac60c8f16364d619d1ea6d119e4"
   license "MIT"
   head "https://github.com/gui-uxdoccom/PlayIsPlay.git", branch: "main"
 
