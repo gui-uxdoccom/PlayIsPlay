@@ -28,10 +28,12 @@ Homebrew builds the app on your Mac, so there is no security warning.
 
 ```bash
 brew tap gui-uxdoccom/playisplay https://github.com/gui-uxdoccom/PlayIsPlay
+brew trust gui-uxdoccom/playisplay
 brew install playisplay
 brew services start playisplay
 ```
 
+`brew trust` tells Homebrew you accept formulae from this repository; recent Homebrew versions refuse to install from third-party taps without it.
 The last command starts PlayIsPlay now and at every login.
 To update: `brew upgrade playisplay`. macOS asks for the Spotify permission again after each update.
 
