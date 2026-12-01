@@ -11,6 +11,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Website: anonymous, cookie-free visit counting with Umami, with a note in the footer.
 - A security policy (`SECURITY.md`) explaining how to report a security problem privately through GitHub.
 
+### Security
+- The test workflow now runs with read-only access to the repository.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added
