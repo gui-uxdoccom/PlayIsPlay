@@ -1,0 +1,29 @@
+# PlayIsPlay
+
+> PlayIsPlay is a free, open-source menu-bar app for macOS. It stops Apple Music opening when you press the play key and opens the music player you chose instead. Spotify starts playing automatically; other apps and websites open, ready for you to press play.
+
+Facts:
+
+- Platform: macOS 13 or later, Apple silicon and Intel.
+- Price and licence: free, MIT.
+- Permissions: no Accessibility access and no keyboard monitoring. It only asks to control Spotify, so it can start playback.
+- How it works: it watches for Apple Music launching on its own, closes it, and opens your player.
+- Players: Spotify (plays automatically), Amazon Music, Deezer, TIDAL, Plexamp, Qobuz, YouTube Music, or any website address.
+- Apple Music stays available through "Open Apple Music" in the menu, and routing can be paused.
+- Similar tool: noTunes. PlayIsPlay adds a player picker in the menu, automatic Spotify playback and website targets.
+
+Install with Homebrew:
+
+```
+brew tap gui-uxdoccom/playisplay https://github.com/gui-uxdoccom/PlayIsPlay
+brew trust gui-uxdoccom/playisplay
+brew install playisplay
+brew services start playisplay
+```
+
+## Links
+
+- [Website](https://gui-uxdoccom.github.io/PlayIsPlay/): overview, demo and install steps
+- [Source code and README](https://github.com/gui-uxdoccom/PlayIsPlay): full documentation
+- [Latest release](https://github.com/gui-uxdoccom/PlayIsPlay/releases/latest): download without Homebrew
+- [Changelog](https://github.com/gui-uxdoccom/PlayIsPlay/blob/main/CHANGELOG.md)

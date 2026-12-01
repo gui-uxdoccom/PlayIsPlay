@@ -3,15 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PlayIsPlay: take your Mac's play key back</title>
-<meta name="description" content="A tiny free menu-bar app for macOS. Press play and your own music player answers, not Apple Music.">
+<title>PlayIsPlay: stop Apple Music opening when you press play on Mac</title>
+<meta name="description" content="Free menu-bar app for macOS that stops Apple Music opening when you press the play key, and sends it to Spotify or your own player instead. A noTunes alternative with a player picker.">
+<link rel="canonical" href="https://gui-uxdoccom.github.io/PlayIsPlay/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gui-uxdoccom.github.io/PlayIsPlay/">
+<meta property="og:site_name" content="PlayIsPlay">
 <meta property="og:title" content="PlayIsPlay: take your Mac's play key back">
 <meta property="og:description" content="Press play and your own music player answers, not Apple Music. Free and open source.">
-<meta property="og:image" content="https://gui-uxdoccom.github.io/PlayIsPlay/images/icon.png">
+<meta property="og:image" content="https://gui-uxdoccom.github.io/PlayIsPlay/images/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A purple play key and the words: Your play key has been under alien control since 2001.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PlayIsPlay", "description": "Free menu-bar app for macOS that stops Apple Music opening when you press the play key and opens Spotify or your own player instead.", "url": "https://gui-uxdoccom.github.io/PlayIsPlay/", "image": "https://gui-uxdoccom.github.io/PlayIsPlay/images/icon.png", "screenshot": "https://gui-uxdoccom.github.io/PlayIsPlay/images/menu.png", "operatingSystem": "macOS 13 or later", "applicationCategory": "UtilitiesApplication", "softwareVersion": "0.1.0", "downloadUrl": "https://github.com/gui-uxdoccom/PlayIsPlay/releases/latest", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Guil", "url": "https://blog.gui-ux.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I stop Apple Music opening when I press play on my Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Install PlayIsPlay. It sits in the menu bar, and when macOS tries to launch Apple Music from the play key, it stops that launch and opens the player you chose instead."}}, {"@type": "Question", "name": "Can the play key start Spotify instead of Apple Music?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Spotify opens in the background and starts playing. The first time, macOS asks you to let PlayIsPlay control Spotify."}}, {"@type": "Question", "name": "How is PlayIsPlay different from noTunes?", "acceptedAnswer": {"@type": "Answer", "text": "noTunes blocks Apple Music and can open a replacement app that you set with a Terminal command. PlayIsPlay adds a menu to pick your player, starts Spotify playing, and can open websites such as YouTube Music."}}, {"@type": "Question", "name": "Does it need Accessibility access or read my keystrokes?", "acceptedAnswer": {"@type": "Answer", "text": "No. PlayIsPlay never reads the keyboard. It only notices Apple Music starting up. The one permission it asks for is to tell Spotify to play."}}, {"@type": "Question", "name": "Can I still use Apple Music?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose Open Apple Music in the PlayIsPlay menu, or pause routing for as long as you like."}}, {"@type": "Question", "name": "Is it free, and which Macs does it run on?", "acceptedAnswer": {"@type": "Answer", "text": "It is free and open source under the MIT licence. It needs macOS 13 or later and builds for both Apple silicon and Intel Macs."}}]}</script>
 <style>
   :root {
     --void: #140b2e;
@@ -343,6 +353,10 @@
   .cmd button:hover { background: var(--ion); }
   .alt { margin-top: 2rem; }
 
+  .faq { margin: 2.5rem 0 0; display: grid; gap: 2rem 3rem; }
+  .faq h3 { font: 600 1.2rem/1.35 var(--body); margin: 0; color: var(--star); }
+  .faq p { margin-top: 0.5rem; color: var(--dust); }
+
   footer {
     border-top: 1px solid var(--line);
     padding-block: 2.5rem 3.5rem;
@@ -363,6 +377,7 @@
     .hero { grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 4rem; padding-block: 4rem 6rem; }
     .facts { grid-template-columns: repeat(3, 1fr); }
     .shot { grid-template-columns: 1.2fr 0.8fr; }
+    .faq { grid-template-columns: repeat(2, 1fr); }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -480,6 +495,37 @@
         </li>
       </ol>
       <p class="alt">No Homebrew? <a href="https://github.com/gui-uxdoccom/PlayIsPlay/releases/latest">Download the app</a> and follow the <a href="https://github.com/gui-uxdoccom/PlayIsPlay#install">first-launch steps in the README</a>. Needs macOS 13 or later. Free and open source.</p>
+    </div>
+  </section>
+  <section aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">Questions from Earth</h2>
+      <div class="faq">
+        <div>
+          <h3>How do I stop Apple Music opening when I press play on my Mac?</h3>
+          <p>Install PlayIsPlay. It sits in the menu bar, and when macOS tries to launch Apple Music from the play key, it stops that launch and opens the player you chose instead.</p>
+        </div>
+        <div>
+          <h3>Can the play key start Spotify instead of Apple Music?</h3>
+          <p>Yes. Spotify opens in the background and starts playing. The first time, macOS asks you to let PlayIsPlay control Spotify.</p>
+        </div>
+        <div>
+          <h3>How is PlayIsPlay different from noTunes?</h3>
+          <p>noTunes blocks Apple Music and can open a replacement app that you set with a Terminal command. PlayIsPlay adds a menu to pick your player, starts Spotify playing, and can open websites such as YouTube Music.</p>
+        </div>
+        <div>
+          <h3>Does it need Accessibility access or read my keystrokes?</h3>
+          <p>No. PlayIsPlay never reads the keyboard. It only notices Apple Music starting up. The one permission it asks for is to tell Spotify to play.</p>
+        </div>
+        <div>
+          <h3>Can I still use Apple Music?</h3>
+          <p>Yes. Choose Open Apple Music in the PlayIsPlay menu, or pause routing for as long as you like.</p>
+        </div>
+        <div>
+          <h3>Is it free, and which Macs does it run on?</h3>
+          <p>It is free and open source under the MIT licence. It needs macOS 13 or later and builds for both Apple silicon and Intel Macs.</p>
+        </div>
+      </div>
     </div>
   </section>
 </main>
