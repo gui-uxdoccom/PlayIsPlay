@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 - Promo website at https://gui-uxdoccom.github.io/PlayIsPlay/ (served from `docs/`).
+- Website discoverability: FAQ section, search and share metadata, share image, `sitemap.xml`, `robots.txt` and `llms.txt`.
 
 ## [0.1.0] - 2026-11-30
 
