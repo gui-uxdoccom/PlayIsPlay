@@ -28,6 +28,10 @@ class Playisplay < Formula
       Or run it once with:
         open #{opt_prefix}/PlayIsPlay.app
 
+      It is not in your Applications folder. If you quit it from its menu,
+      start it again with:
+        brew services restart playisplay
+
       macOS asks to let PlayIsPlay control Spotify the first time it starts
       playback, and again after each upgrade.
     EOS

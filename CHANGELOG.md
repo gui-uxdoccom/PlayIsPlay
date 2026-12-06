@@ -5,9 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-06
+
 ### Added
 - Promo website at https://gui-uxdoccom.github.io/PlayIsPlay/ (served from `docs/`).
 - Website discoverability: FAQ section, search and share metadata, share image, `sitemap.xml`, `robots.txt` and `llms.txt`.
+- "Play key did nothing?" menu item that explains when another app holds the play key and names the browsers that are open.
+- Homebrew installs confirm before quitting and offer to copy the command that starts the app again.
 - Website: anonymous, cookie-free visit counting with Umami, with a note in the footer.
 - A security policy (`SECURITY.md`) explaining how to report a security problem privately through GitHub.
 
