@@ -12,6 +12,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Website discoverability: FAQ section, search and share metadata, share image, `sitemap.xml`, `robots.txt` and `llms.txt`.
 - "Play key did nothing?" menu item that explains when another app holds the play key and names the browsers that are open.
 - Homebrew installs confirm before quitting and offer to copy the command that starts the app again.
+- Website: anonymous, cookie-free visit counting with Umami, with a note in the footer.
+- A security policy (`SECURITY.md`) explaining how to report a security problem privately through GitHub.
+
+### Security
+- The test workflow now runs with read-only access to the repository.
 
 ## [0.1.0] - 2026-11-30
 
