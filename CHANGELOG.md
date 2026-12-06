@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+- Website mentions version 0.2.0 and answers two new questions: why the play key can do nothing, and how to update or restart the app.
+
 ## [0.2.0] - 2026-12-06
 
 ### Added
