@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PlayIsPlay", "description": "Free menu-bar app for macOS that stops Apple Music opening when you press the play key and opens Spotify or your own player instead.", "url": "https://gui-uxdoccom.github.io/PlayIsPlay/", "image": "https://gui-uxdoccom.github.io/PlayIsPlay/images/icon.png", "screenshot": "https://gui-uxdoccom.github.io/PlayIsPlay/images/menu.png", "operatingSystem": "macOS 13 or later", "applicationCategory": "UtilitiesApplication", "softwareVersion": "0.2.0", "downloadUrl": "https://github.com/gui-uxdoccom/PlayIsPlay/releases/latest", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Guil", "url": "https://blog.gui-ux.com/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I stop Apple Music opening when I press play on my Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Install PlayIsPlay. It sits in the menu bar, and when macOS tries to launch Apple Music from the play key, it stops that launch and opens the player you chose instead."}}, {"@type": "Question", "name": "Can the play key start Spotify instead of Apple Music?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Spotify opens in the background and starts playing. The first time, macOS asks you to let PlayIsPlay control Spotify."}}, {"@type": "Question", "name": "How is PlayIsPlay different from noTunes?", "acceptedAnswer": {"@type": "Answer", "text": "noTunes blocks Apple Music and can open a replacement app that you set with a Terminal command. PlayIsPlay adds a menu to pick your player, starts Spotify playing, and can open websites such as YouTube Music."}}, {"@type": "Question", "name": "Does it need Accessibility access or read my keystrokes?", "acceptedAnswer": {"@type": "Answer", "text": "No. PlayIsPlay never reads the keyboard. It only notices Apple Music starting up. The one permission it asks for is to tell Spotify to play."}}, {"@type": "Question", "name": "Can I still use Apple Music?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose Open Apple Music in the PlayIsPlay menu, or pause routing for as long as you like."}}, {"@type": "Question", "name": "Is it free, and which Macs does it run on?", "acceptedAnswer": {"@type": "Answer", "text": "It is free and open source under the MIT licence. It needs macOS 13 or later and builds for both Apple silicon and Intel Macs."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I stop Apple Music opening when I press play on my Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Install PlayIsPlay. It sits in the menu bar, and when macOS tries to launch Apple Music from the play key, it stops that launch and opens the player you chose instead."}}, {"@type": "Question", "name": "Can the play key start Spotify instead of Apple Music?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Spotify opens in the background and starts playing. The first time, macOS asks you to let PlayIsPlay control Spotify."}}, {"@type": "Question", "name": "How is PlayIsPlay different from noTunes?", "acceptedAnswer": {"@type": "Answer", "text": "noTunes blocks Apple Music and can open a replacement app that you set with a Terminal command. PlayIsPlay adds a menu to pick your player, starts Spotify playing, and can open websites such as YouTube Music."}}, {"@type": "Question", "name": "Does it need Accessibility access or read my keystrokes?", "acceptedAnswer": {"@type": "Answer", "text": "No. PlayIsPlay never reads the keyboard. It only notices Apple Music starting up. The one permission it asks for is to tell Spotify to play."}}, {"@type": "Question", "name": "Can I still use Apple Music?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose Open Apple Music in the PlayIsPlay menu, or pause routing for as long as you like."}}, {"@type": "Question", "name": "Is it free, and which Macs does it run on?", "acceptedAnswer": {"@type": "Answer", "text": "It is free and open source under the MIT licence. It needs macOS 13 or later and builds for both Apple silicon and Intel Macs."}}, {"@type": "Question", "name": "Why does the play key sometimes do nothing?", "acceptedAnswer": {"@type": "Answer", "text": "macOS sends the play key to whichever app played sound last. That is often a browser tab with a video or music in it, even when it is paused. Apple Music never launches, so PlayIsPlay has nothing to redirect. Since version 0.2.0, the menu item “Play key did nothing?” explains this and names the browsers you have open. Close those tabs and press play again."}}, {"@type": "Question", "name": "How do I update PlayIsPlay, or start it again after quitting?", "acceptedAnswer": {"@type": "Answer", "text": "With Homebrew, run brew upgrade playisplay, then brew services restart playisplay. The second command also brings the app back if you quit it from its menu. A Homebrew install is not in your Applications folder, so since version 0.2.0 it shows you that command before it quits. If you downloaded the app, replace it with the latest release."}}]}</script>
 <style>
   :root {
     --void: #140b2e;
@@ -128,6 +128,11 @@
   .hero p.lede {
     margin-top: 1.5rem;
     font-size: 1.25rem;
+    color: var(--dust);
+  }
+  .version {
+    margin-top: 1.25rem;
+    font-size: 1rem;
     color: var(--dust);
   }
   .actions {
@@ -405,6 +410,7 @@
         <a class="button" href="#install">Install with Homebrew</a>
         <a href="https://github.com/gui-uxdoccom/PlayIsPlay/releases/latest">Download the app</a>
       </div>
+      <p class="version">New in version 0.2.0: PlayIsPlay tells you when a browser tab has captured the play key. <a href="https://github.com/gui-uxdoccom/PlayIsPlay/releases/tag/v0.2.0">Read the 0.2.0 release notes</a></p>
     </div>
 
     <div class="console" aria-labelledby="sim-title">
@@ -526,6 +532,14 @@
         <div>
           <h3>Is it free, and which Macs does it run on?</h3>
           <p>It is free and open source under the MIT licence. It needs macOS 13 or later and builds for both Apple silicon and Intel Macs.</p>
+        </div>
+        <div>
+          <h3>Why does the play key sometimes do nothing?</h3>
+          <p>macOS sends the play key to whichever app played sound last. That is often a browser tab with a video or music in it, even when it is paused. Apple Music never launches, so PlayIsPlay has nothing to redirect. Since version 0.2.0, the menu item “Play key did nothing?” explains this and names the browsers you have open. Close those tabs and press play again.</p>
+        </div>
+        <div>
+          <h3>How do I update PlayIsPlay, or start it again after quitting?</h3>
+          <p>With Homebrew, run <code>brew upgrade playisplay</code>, then <code>brew services restart playisplay</code>. The second command also brings the app back if you quit it from its menu. A Homebrew install is not in your Applications folder, so since version 0.2.0 it shows you that command before it quits. If you downloaded the app, replace it with the latest release.</p>
         </div>
       </div>
     </div>

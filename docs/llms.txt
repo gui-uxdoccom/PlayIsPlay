@@ -4,12 +4,15 @@
 
 Facts:
 
+- Current version: 0.2.0, released 2026-12-06.
 - Platform: macOS 13 or later, Apple silicon and Intel.
 - Price and licence: free, MIT.
 - Permissions: no Accessibility access and no keyboard monitoring. It only asks to control Spotify, so it can start playback.
 - How it works: it watches for Apple Music launching on its own, closes it, and opens your player.
 - Players: Spotify (plays automatically), Amazon Music, Deezer, TIDAL, Plexamp, Qobuz, YouTube Music, or any website address.
 - Apple Music stays available through "Open Apple Music" in the menu, and routing can be paused.
+- If the play key does nothing: another app, often a browser tab with a video or music in it, is holding the key, so Apple Music never launches and there is nothing to redirect. Since 0.2.0 the menu item "Play key did nothing?" explains this and names the open browsers.
+- A Homebrew install is not in the Applications folder. To update it or start it again after quitting: `brew upgrade playisplay`, then `brew services restart playisplay`.
 - Similar tool: noTunes. PlayIsPlay adds a player picker in the menu, automatic Spotify playback and website targets.
 
 Install with Homebrew:
