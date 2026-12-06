@@ -206,6 +206,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         addItem("Pause routing", #selector(togglePaused), checked: paused)
         addItem("Open Apple Music", #selector(openAppleMusic))
+        addItem("Play key did nothing?", #selector(showPlayKeyHelp))
         if InstallSource.isHomebrew(bundlePath: Bundle.main.bundlePath) {
             addHeader("Start at login: brew services start playisplay")
         } else {
@@ -240,7 +241,47 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc func pickPlayer(_ sender: NSMenuItem) { preferredID = sender.representedObject as? String }
     @objc func togglePaused() { paused.toggle() }
-    @objc func quit() { NSApp.terminate(nil) }
+
+    /// A Homebrew install lives outside Applications, so once quit there is no icon to reopen it.
+    /// Say so before quitting, and hand over the command that brings it back.
+    @objc func quit() {
+        guard InstallSource.isHomebrew(bundlePath: Bundle.main.bundlePath) else { return NSApp.terminate(nil) }
+        let alert = NSAlert()
+        alert.messageText = "Quit \(appName)?"
+        alert.informativeText = """
+            \(appName) was installed with Homebrew, so it is not in your Applications folder and \
+            cannot be reopened from there. It starts again the next time you log in.
+
+            To start it sooner, run this in Terminal:
+            \(InstallSource.restartCommand)
+
+            To switch it off for a while, use Pause routing instead.
+            """
+        alert.addButton(withTitle: "Copy Command and Quit")
+        alert.addButton(withTitle: "Quit")
+        alert.addButton(withTitle: "Cancel")
+        NSApp.activate(ignoringOtherApps: true)
+        switch alert.runModal() {
+        case .alertFirstButtonReturn:
+            NSPasteboard.general.clearContents()
+            NSPasteboard.general.setString(InstallSource.restartCommand, forType: .string)
+            NSApp.terminate(nil)
+        case .alertSecondButtonReturn:
+            NSApp.terminate(nil)
+        default:
+            return
+        }
+    }
+
+    @objc func showPlayKeyHelp() {
+        let running = Set(NSWorkspace.shared.runningApplications.compactMap(\.bundleIdentifier))
+        let alert = NSAlert()
+        alert.messageText = "Why the play key did nothing"
+        alert.informativeText = PlayKeyHelp.message(openBrowsers: PlayKeyHelp.openBrowsers(runningIDs: running))
+        alert.addButton(withTitle: "Got it")
+        NSApp.activate(ignoringOtherApps: true)
+        alert.runModal()
+    }
 
     @objc func askForCustomSite() {
         let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 280, height: 24))

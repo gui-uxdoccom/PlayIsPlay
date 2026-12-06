@@ -6,4 +6,8 @@ public enum InstallSource {
     public static func isHomebrew(bundlePath: String) -> Bool {
         ["/Cellar/", "/opt/homebrew/", "/usr/local/opt/"].contains { bundlePath.contains($0) }
     }
+
+    /// Brings a Homebrew install back after it was quit. "start" fails while the service is
+    /// registered but stopped, which is exactly the state a menu quit leaves behind.
+    public static let restartCommand = "brew services restart playisplay"
 }

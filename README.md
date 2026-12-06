@@ -58,13 +58,16 @@ Click the play/pause icon in the menu bar.
 | Last: … | What happened the last time PlayIsPlay stepped in. |
 | Pause routing | Turns PlayIsPlay off until you turn it back on. |
 | Open Apple Music | Opens Music and leaves it alone until you quit it. |
+| Play key did nothing? | Explains why, and names the browsers that may be holding the play key. |
+| Quit PlayIsPlay | Quits. A Homebrew install first shows the command that starts it again. |
 
 <p align="center"><img src="docs/images/custom-website.png" width="380" alt="Dialog titled Website to open on play, with a field for a web address and Cancel and Save buttons"></p>
 
 ## Good to know
 
 - PlayIsPlay reacts to **any** launch of Apple Music, not only the play key. Connecting Bluetooth headphones or double-clicking a music file can trigger it too. Use **Open Apple Music** or **Pause routing** when you want Music.
-- If the play key already controls a player that is open, macOS never launches Music and PlayIsPlay does nothing.
+- If the play key already controls a player that is open, macOS never launches Music and PlayIsPlay does nothing. A browser tab with a video or music in it counts, even when paused. Choose **Play key did nothing?** in the menu to see which browsers are open. macOS does not tell other apps exactly who holds the key, so PlayIsPlay can only point at likely candidates.
+- A Homebrew install is not in the Applications folder, so it cannot be reopened from Finder or Spotlight after you quit it. It starts again at the next login, or straight away with `brew services restart playisplay`.
 - A website opens in a new tab each time; PlayIsPlay cannot tell whether it is already open.
 - Only Spotify can be started automatically. The other players offer no way to do it without Accessibility access, which this app will not ask for.
 - If you declined the Spotify permission, turn it on under **System Settings → Privacy & Security → Automation**.
